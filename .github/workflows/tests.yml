@@ -17,3 +17,4 @@ jobs:
           node-version: 22
       - run: node --check lab.js && node --test tests/*.test.js
       - run: node build.mjs > ct-projection-lab.html
+      - run: node examples/check.js

@@ -6,6 +6,23 @@ Why do streaks appear when you reconstruct a slice from too few views? Explore t
 
 Download **ct-projection-lab.html** and open it in a browser. The single file includes the model, interface and styles. No installation, account, network access or image files are needed.
 
+## Try angular sampling
+
+Measure how increasing the view count affects error with the same object and filter.
+
+| Component | Tested environment |
+| --- | --- |
+| Runtime | Modern browser with Canvas · CI on Node.js 22 |
+| Integration | No Frappe dependency |
+
+Run the [example](examples/check.js) from the repository root with Node.js 22. It uses only generated inputs.
+
+```sh
+node examples/check.js
+```
+
+[Contribution guide](CONTRIBUTING.md) · [Roadmap](#roadmap) · [Test runs](https://github.com/kamyarnaderi/ct-projection-lab/actions) · [Give feedback](https://github.com/kamyarnaderi/ct-projection-lab/issues/new?template=feedback.md)
+
 ## A five-minute experiment
 
 1. Start at **60 views**. Move **Projection angle** or click a row in the sinogram. The gold lines show a subset of parallel rays. Each detector value is a line integral along a ray. Inspecting a row leaves the reconstruction unchanged because it uses all rows.
@@ -44,3 +61,10 @@ The [builder](build.mjs) embeds the scripts and stylesheet with content hashes. 
 For further study, see chapter 3 of [Kak and Slaney, Principles of Computerized Tomographic Imaging](https://www.slaney.org/pct/pct-toc.html) and the [scikit-image Radon transform example](https://scikit-image.org/docs/stable/auto_examples/transform/plot_radon_transform.html).
 
 [MIT license](LICENSE)
+
+## Roadmap
+
+- [ ] Add a second, fully synthetic object with its analytical area and a test.
+- [ ] Provide an accessible numeric table of detector values for the selected angle.
+
+These are proposed changes. Please discuss scope in an issue before starting a larger change.

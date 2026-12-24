@@ -14,3 +14,9 @@
 !/.github/workflows/
 !/.github/workflows/tests.yml
 !/build.mjs
+
+!/CONTRIBUTING.md
+!/examples/
+!/examples/check.js
+!/.github/ISSUE_TEMPLATE/
+!/.github/ISSUE_TEMPLATE/feedback.md
