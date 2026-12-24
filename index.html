@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'"
+    />
+    <title>CT Projection Lab</title>
+    <link rel="stylesheet" href="lab.css" />
+    <script defer src="model.js"></script>
+    <script defer src="lab.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="wrap bar">
+        <div class="brand" dir="ltr">
+          <svg viewBox="0 0 42 42" aria-hidden="true">
+            <circle cx="21" cy="21" r="17" />
+            <circle cx="21" cy="21" r="11" />
+            <path d="M3 32 39 10M5 38 41 16M1 26 37 4" /></svg
+          >CT Projection Lab
+        </div>
+        <nav>
+          <button id="reset" data-i="reset">Reset</button
+          ><button id="language" lang="fa">فارسی</button>
+        </nav>
+      </div>
+    </header>
+    <main class="wrap">
+      <div class="intro">
+        <div>
+          <small data-i="kicker">PARALLEL-BEAM CT</small>
+          <h1 data-i="title">From rays to a slice</h1>
+        </div>
+        <p data-i="lead">
+          Move the angle to follow a measurement. Reduce the number of views to
+          see streaks appear in the reconstruction.
+        </p>
+      </div>
+      <div class="board">
+        <section>
+          <h2><i>01</i><span data-i="object">Test object</span></h2>
+          <canvas
+            id="object"
+            width="384"
+            height="384"
+            role="img"
+            aria-label="Synthetic test object and selected ray direction"
+          ></canvas>
+          <div class="info">
+            <span data-i="profile">Detector profile</span
+            ><strong id="degrees"></strong>
+          </div>
+          <canvas
+            id="profile"
+            width="512"
+            height="86"
+            role="img"
+            aria-label="Signal along the detector"
+          ></canvas>
+        </section>
+        <section>
+          <h2><i>02</i><span data-i="sino">Sinogram</span></h2>
+          <canvas
+            id="sino"
+            width="384"
+            height="384"
+            role="img"
+            aria-label="Sinogram with selected projection row"
+          ></canvas>
+          <div class="info">
+            <label for="angle" data-i="angle">Projection angle</label
+            ><strong id="row"></strong>
+          </div>
+          <input
+            type="range"
+            min="0"
+            max="59"
+            value="10"
+            id="angle"
+            dir="ltr"
+          />
+          <div class="scale" dir="ltr">
+            <span>0°</span><span id="last"></span>
+          </div>
+        </section>
+        <section>
+          <h2><i>03</i><span data-i="slice">Reconstruction</span></h2>
+          <canvas
+            id="slice"
+            width="384"
+            height="384"
+            role="img"
+            aria-label="Reconstructed slice"
+          ></canvas>
+          <div class="info">
+            <span data-i="error">RMS error</span
+            ><strong id="error" dir="ltr"></strong>
+          </div>
+          <div class="ramp"></div>
+          <div class="scale" dir="ltr">
+            <span id="low"></span><span id="high"></span>
+          </div>
+        </section>
+      </div>
+      <div class="controls">
+        <section>
+          <div class="info">
+            <label for="views" data-i="views">Views</label
+            ><output for="views" id="count"></output>
+          </div>
+          <input
+            id="views"
+            type="range"
+            min="3"
+            max="180"
+            value="60"
+            dir="ltr"
+          />
+          <div class="options" dir="ltr">
+            <button data-n="6">6</button><button data-n="24">24</button
+            ><button data-n="60">60</button><button data-n="180">180</button>
+          </div>
+        </section>
+        <section>
+          <div class="info">
+            <label for="filter" data-i="filter">Reconstruction filter</label>
+          </div>
+          <select id="filter">
+            <option value="ramp" data-i="ramp">Ram-Lak</option>
+            <option value="none" data-i="mean">Unfiltered mean</option>
+          </select>
+          <p data-i="compare" id="hint">
+            Switch off the filter to compare edge blur.
+          </p>
+        </section>
+        <section>
+          <div class="info">
+            <label for="width" data-i="width">Window width</label
+            ><output for="width" id="w"></output>
+          </div>
+          <input
+            id="width"
+            min="0.05"
+            max="2"
+            step="0.01"
+            value="1"
+            type="range"
+            dir="ltr"
+          />
+          <div class="info">
+            <label for="level" data-i="level">Window center</label
+            ><output for="level" id="l"></output>
+          </div>
+          <input
+            id="level"
+            min="0"
+            max="1"
+            step="0.01"
+            value="0.5"
+            type="range"
+            dir="ltr"
+          />
+        </section>
+      </div>
+      <details>
+        <summary data-i="learn">How to read this experiment</summary>
+        <div class="lesson">
+          <p data-i="one">
+            Each gold line shows one ray direction. The curve sums the object
+            along parallel rays at this angle. One horizontal row in the
+            sinogram holds the same readings. Click a row to inspect it.
+          </p>
+          <p data-i="two">
+            Try 6 views, then 180. The reconstruction combines every measured
+            row. The ramp filter emphasizes edges. The unfiltered mean is a blur
+            demonstration with a different scale, so its error is hidden.
+          </p>
+          <p data-i="three">
+            RMS error compares reconstructed pixels with the original grid
+            before display adjustments. A narrower window increases contrast in
+            the chosen range without changing the reconstructed values.
+          </p>
+        </div>
+      </details>
+      <footer>
+        <span data-i="notice"
+          >Synthetic data · Relative intensity units · For learning only</span
+        ><span dir="ltr">192 × 192 &nbsp; / &nbsp; v1.0</span>
+      </footer>
+    </main>
+  </body>
+</html>

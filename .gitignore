@@ -1,0 +1,16 @@
+*
+!/.gitignore
+!/LICENSE
+!/README.md
+!/docs/
+!/docs/fa.md
+!/index.html
+!/lab.css
+!/model.js
+!/lab.js
+!/tests/
+!/tests/model.test.js
+!/.github/
+!/.github/workflows/
+!/.github/workflows/tests.yml
+!/build.mjs
